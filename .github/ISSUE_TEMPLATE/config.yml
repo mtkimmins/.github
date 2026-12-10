@@ -1,0 +1,4 @@
+blank_issues_enabled: true
+# Keep blank issues enabled so public bug reports can still be filed
+# without using the Airloom template. They won't get the airloom-task
+# label, so the scheduled check will ignore them.

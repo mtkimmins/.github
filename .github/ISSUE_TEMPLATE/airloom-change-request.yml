@@ -1,0 +1,155 @@
+name: Airloom change request
+description: Ask Airloom to make a change to this repo. Picked up by the scheduled check, oldest first.
+title: "[Airloom] "
+labels: ["airloom-task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **For Mike / Airloom only.** This is how you direct a change from outside this chat — from GitHub on your phone, for example.
+
+        Airloom will implement it on a branch named `feature/<issue-number>-<slug>`, open a PR, and link it here for your review. **Nothing is merged without your yes.**
+
+        Only fill in what you know. The required fields are: What to change, Acceptance criteria, How to verify, and Mode.
+
+  - type: textarea
+    id: change
+    attributes:
+      label: What to change
+      description: One sentence, in plain language. What should be different when this is done?
+      placeholder: "Example: Add a Print button that shows a handout for the calculated product."
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why / context
+      description: What problem is this solving, and for whom? A line or two is enough.
+      placeholder: "Example: Parents need something to take away after using the calculator, with the exact product clearly identified."
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How will you know this is done right? List each check as its own line, starting with "- [ ]". This is the most important field — if Airloom can tick these off, it doesn't have to guess your intent.
+      placeholder: |
+        - [ ] Print button appears in Calculated Results, disabled until a valid weight is entered
+        - [ ] Handout shows only Weight and Instructions
+        - [ ] Handout includes manufacturer photo, full product name, active ingredient and strength
+        - [ ] Dose amount is still visible inside the Instructions text
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-vs-desired
+    attributes:
+      label: Current behaviour vs desired behaviour
+      description: What happens now, and what should happen instead?
+      placeholder: |
+        Current: There is no way to print the result.
+        Desired: Clicking Print opens a print-only sheet. Inputs and dosing tables are hidden when printing.
+    validations:
+      required: false
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope — in / explicitly out
+      description: What is included, and what must NOT change?
+      placeholder: |
+        In: print handout only.
+        Out: don't change dosing logic, don't change the calculator UI.
+    validations:
+      required: false
+
+  - type: textarea
+    id: where
+    attributes:
+      label: Where to change
+      description: File, page, or feature, if you know it. Leave blank for "you decide".
+      placeholder: "Example: index.html / app.js — Calculated Results card, or: you decide."
+    validations:
+      required: false
+
+  - type: textarea
+    id: verify
+    attributes:
+      label: How to verify
+      description: Exact steps Airloom should run to prove it works. Include example input, and the device / browser to check on if it matters.
+      placeholder: |
+        1. Enter 20 kg, Advil Children's Liquid
+        2. Check print preview on phone
+        3. Handout table shows Weight 20.00 kg and Instructions only
+        Live URL: https://mtkimmins.github.io/pediatric-analgesic-calculator/
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints / must-nots
+      description: Hard rules for this change, beyond the repo's usual rules. Leave blank if none.
+      placeholder: "Example: Manufacturer photos only. Strength on the bottle label must match — flavour may vary. All user data stays client-side, no backend."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      description: How should Airloom do this work?
+      multiple: false
+      options:
+        - Implement now — write the code and open a PR for my review
+        - Plan first — propose a plan, don't code yet
+        - Coach me — walk me through it, I do the work
+      default: 0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: When should this be picked up?
+      multiple: false
+      options:
+        - Now
+        - Next
+        - Someday
+      default: 1
+    validations:
+      required: true
+
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline, if any
+      description: Leave blank if there is no deadline.
+      placeholder: "Example: before Dec 18, or: none"
+    validations:
+      required: false
+
+  - type: textarea
+    id: links
+    attributes:
+      label: Screenshots / links
+      description: Paste links, or attach a screenshot after creating the issue. Useful for "make it look like this" or "this is the bug I saw".
+      placeholder: "Example: screenshot of the handout, link to the live page, link to a related issue or PR."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      description: Required for the scheduled check to pick this up.
+      options:
+        - label: I understand Airloom will open a PR for my review and will not merge it without my approval.
+          required: true
+        - label: This issue contains no patient-identifying data, passwords, or secrets.
+          required: true
